@@ -6,15 +6,30 @@
 
 ---
 
+## 界面
+
+![浮译界面](assets/screenshot.png)
+
+---
+
 ## 快速开始
 
-双击 **`浮译.exe`**（推荐，带图标、无黑窗口、可固定到任务栏/开始菜单）。
+需要 Windows + Python 3.10 及以上。
 
-也可以双击 `启动浮译.vbs`（效果相同，纯脚本启动）。
+```bash
+git clone https://github.com/liangyiqizhi/fuyi.git
+cd fuyi
+pip install -r requirements.txt
+python main.py
+```
 
-> `浮译.exe` 只是一个启动器：它会找到本机的 `pythonw.exe` 去运行同目录的 `main.py`，
-> 所以仍然需要这个文件夹和 Python 环境。重复双击不会开第二个，会直接把已有窗口叫到前台。
-> 想重新生成：`python build_exe.py`（需要 `pip install pyinstaller`）。
+不想看到控制台窗口，就双击 `启动浮译.vbs`（静默启动）；排查问题用 `调试启动.bat`（带控制台日志）。
+
+想要一个能双击的带图标 exe：`python build_exe.py`（需先 `pip install pyinstaller`），
+会生成 `浮译.exe`。它只是一个启动器，会找到本机 `pythonw.exe` 去运行同目录的 `main.py`，
+所以仍然需要这个文件夹和 Python 环境；重复双击不会开第二个，只会把已有窗口叫到前台。
+
+> 仓库里不含 `浮译.exe`（二进制不进版本库），需要的话自己跑一次 `build_exe.py`。
 
 启动后屏幕右下角会出现一个小悬浮窗，按 **Alt + Shift + A** 框选要翻译的区域即可。
 
@@ -81,7 +96,7 @@
 
 ```
 ScreenTranslator/
-├─ 浮译.exe            启动器（带图标，推荐；由 launcher.py 打包）
+├─ 浮译.exe            启动器（本机 build_exe.py 生成，不入库）
 ├─ 启动浮译.vbs        静默启动（纯脚本，备用）
 ├─ 调试启动.bat        带控制台启动，出问题用这个看日志
 ├─ launcher.py         exe 启动器源码
@@ -93,7 +108,7 @@ ScreenTranslator/
 ├─ translator.py       翻译（多服务商 + 自动回退 + 结果缓存）
 ├─ hotkey.py           全局热键（RegisterHotKey）
 ├─ config.py           配置读写
-└─ assets/icon.ico     应用图标
+└─ assets/            应用图标 icon.ico、界面截图 screenshot.png
 ```
 
 > `launcher.local.txt`（可选，不进仓库）：当 exe 放在别处、或 `pythonw.exe` 不在 PATH 时，

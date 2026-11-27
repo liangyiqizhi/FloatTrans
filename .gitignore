@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 打包产物（exe 走 GitHub Releases，不进版本库）
+build_out/
+build_tmp/
+*.spec
+*.exe
+
+# 本机私有配置与日志
+launcher.local.txt
+*.log

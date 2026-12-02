@@ -25,6 +25,9 @@ python main.py
 
 不想看到控制台窗口，就双击 `启动浮译.vbs`（静默启动）；排查问题用 `调试启动.bat`（带控制台日志）。
 
+双击 `修复依赖并启动.bat` 更省事：它会先检查 PySide6 等依赖，缺了自动 `pip install`，然后启动程序。
+**如果哪天程序突然打不开了，先双击这个脚本** —— 多半是 Python 环境被更新、依赖丢了。
+
 想要一个能双击的带图标 exe：`python build_exe.py`（需先 `pip install pyinstaller`），
 会生成 `浮译.exe`。它只是一个启动器，会找到本机 `pythonw.exe` 去运行同目录的 `main.py`，
 所以仍然需要这个文件夹和 Python 环境；重复双击不会开第二个，只会把已有窗口叫到前台。

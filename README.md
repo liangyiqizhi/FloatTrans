@@ -17,8 +17,8 @@
 需要 Windows + Python 3.10 及以上。
 
 ```bash
-git clone https://github.com/liangyiqizhi/fuyi.git
-cd fuyi
+git clone https://github.com/liangyiqizhi/FloatTrans.git
+cd FloatTrans
 pip install -r requirements.txt
 python main.py
 ```
